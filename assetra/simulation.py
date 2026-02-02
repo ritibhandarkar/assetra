@@ -139,7 +139,8 @@ class ProbabilisticSimulation:
         time_stamps = xr.date_range(
             self._start_hour, self._end_hour, freq="h", inclusive="both"
         )
-
+        
+        
         # initialize net capacity matrix
         if net_hourly_capacity_matrix is not None:
             # check dimensions
