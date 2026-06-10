@@ -112,7 +112,7 @@ class ProbabilisticSimulation:
             raise RuntimeWarning
         return self._hourly_capacity_matrix.sel(unit_type=unit_type)
 
-    def run(self, net_hourly_capacity_matrix: xr.DataArray = None) -> None:
+    def run(self, net_hourly_capacity_matrix: xr.DataArray = None, freq="h", include_leap = True) -> None:
         """Run the probabilistic simulation. This function evaluates the
         net hourly capacity matrix and hourly capacity matrix for each unit
         type. Optionally, provide a pre-existing net hourly capacity matrix
@@ -137,8 +137,10 @@ class ProbabilisticSimulation:
 
         # setup net hourly capacity matrix
         time_stamps = xr.date_range(
-            self._start_hour, self._end_hour, freq="h", inclusive="both"
+            self._start_hour, self._end_hour, freq=freq, inclusive="both"
         )
+        if include_leap==False:
+            time_stamps = time_stamps[~((time_stamps.month == 2) & (time_stamps.day == 29))] # no leap days
 
         # initialize net capacity matrix
         if net_hourly_capacity_matrix is not None:

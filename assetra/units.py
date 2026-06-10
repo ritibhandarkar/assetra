@@ -23,7 +23,7 @@ class EnergyUnit(ABC):
     probabilistic simulations with unique energy unit types.
 
     Args:
-        id (int): Unique identifying number, used to ensure energy units are
+        id (int|str): Unique identifying number or name, used to ensure energy units are
             not added more than once to an energy system
         nameplate_capacity (float) : Nameplate capacity of the energy unit in
             units of power (to be kept consistend between units). For some
@@ -31,7 +31,7 @@ class EnergyUnit(ABC):
             e.g. demand units, in which case the nameplate capacity should be
             set to zero.
     """
-    id: int
+    id: int | str
     nameplate_capacity: float
 
     @staticmethod
@@ -172,7 +172,7 @@ class StaticUnit(EnergyUnit):
         for id in unit_dataset.energy_unit:
             units.append(
                 StaticUnit(
-                    int(id),
+                    id, #int(id),
                     int(unit_dataset.nameplate_capacity.loc[id]),
                     unit_dataset.hourly_capacity.loc[id],
                 )
@@ -557,7 +557,7 @@ class StorageUnit(EnergyUnit):
         ):
             units.append(
                 StorageUnit(
-                    id=int(id),
+                    id=id, #int(id),
                     nameplate_capacity=float(nc),
                     charge_rate=float(cr),
                     discharge_rate=float(dr),
